@@ -1,0 +1,602 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#170b35">
+<title>Ludo Arena</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff;
+    color: #222;
+    padding-bottom: 75px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* OFFER BAR */
+.offer {
+    background: linear-gradient(90deg,#e91e43,#ff5722);
+    color: white;
+    text-align: center;
+    padding: 14px 5px;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* HEADER */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    box-shadow: 0 3px 10px #0002;
+    background: white;
+}
+
+.menu {
+    font-size: 25px;
+    color: #333;
+    background: none;
+    border: 0;
+}
+
+.logo {
+    text-align: center;
+}
+
+.logo b {
+    font-size: 23px;
+    color: #e53935;
+    font-weight: 1000;
+}
+
+.logo small {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #333;
+}
+
+.actions {
+    display: flex;
+    gap: 5px;
+}
+
+.actions button {
+    padding: 8px;
+    border-radius: 9px;
+    border: 1px solid #ddd;
+    background: #fff;
+    font-size: 16px;
+}
+
+/* NOTICE */
+.notice {
+    margin: 18px 14px;
+    padding: 17px 12px;
+    border-radius: 9px;
+    background: linear-gradient(90deg,#fff3c4,#ffe58a);
+    color: #755600;
+    font-size: 13px;
+    border: 1px solid #ffda68;
+}
+
+/* LOGIN SCREEN */
+.login {
+    max-width: 450px;
+    margin: 45px auto;
+    padding: 25px 22px;
+    text-align: center;
+    background: linear-gradient(135deg,#f7f1ff,#fff);
+    border-radius: 20px;
+    box-shadow: 0 5px 20px #673ab722;
+}
+
+.login h1 {
+    color: #7135bd;
+    margin-bottom: 15px;
+}
+
+.login h2 {
+    margin-bottom: 12px;
+    color: #35116d;
+}
+
+.login p {
+    margin-bottom: 15px;
+}
+
+.login input {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border: 1px solid #aaa;
+    border-radius: 9px;
+    font-size: 16px;
+}
+
+.primary {
+    background: linear-gradient(90deg,#673ab7,#a64be8);
+    color: white;
+    border: 0;
+    padding: 14px;
+    border-radius: 10px;
+    font-weight: bold;
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* HOME */
+main {
+    padding: 10px 14px;
+}
+
+.welcome {
+    padding: 16px;
+    margin: 10px 0 20px;
+    border-radius: 12px;
+    background: linear-gradient(120deg,#673ab7,#b34ce5);
+    color: white;
+}
+
+.welcome p {
+    margin-top: 7px;
+    font-size: 14px;
+}
+
+.points {
+    background: #ffdf72;
+    color: #654400;
+    padding: 7px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+/* GAMES HEADING */
+.heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 22px 0;
+}
+
+.heading h2 {
+    font-size: 28px;
+}
+
+.rules {
+    padding: 11px 15px;
+    background: white;
+    border: 1px solid #aaa;
+    border-radius: 9px;
+    font-size: 15px;
+}
+
+/* GAME CARDS */
+.games {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 10px;
+}
+
+.game {
+    background: #004d40;
+    border-radius: 13px;
+    overflow: hidden;
+    border: 2px solid #00a58c;
+    box-shadow: 0 5px 13px #004d4033;
+    text-align: center;
+    color: white;
+}
+
+.board {
+    min-height: 180px;
+    padding: 13px 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    background: radial-gradient(circle at center,#38bda0,#00574b 75%);
+}
+
+.board-icon {
+    font-size: 48px;
+}
+
+.tokens {
+    background: white;
+    border-radius: 8px;
+    padding: 10px 2px;
+    font-size: 22px;
+}
+
+.game h3 {
+    color: #ffeb3b;
+    font-size: 19px;
+    font-weight: 1000;
+    text-shadow: 2px 2px 3px red;
+}
+
+.game small {
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.game button {
+    width: 100%;
+    padding: 13px 2px;
+    background: linear-gradient(90deg,#ff5722,#ff9800);
+    border: 0;
+    color: white;
+    font-weight: 900;
+    font-size: 12px;
+}
+
+/* SECTIONS */
+.section {
+    margin-top: 28px;
+    padding: 16px;
+    border-radius: 13px;
+    background: #f5efff;
+}
+
+.section h2 {
+    color: #673ab7;
+    margin-bottom: 12px;
+}
+
+/* BOTTOM NAVIGATION */
+.bottom {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+    background: linear-gradient(90deg,#512da8,#8e24aa);
+    color: white;
+    z-index: 5;
+}
+
+.bottom button {
+    background: none;
+    border: 0;
+    color: white;
+    font-size: 20px;
+}
+
+.bottom small {
+    display: block;
+    font-size: 10px;
+}
+
+/* TELEGRAM SUPPORT */
+.telegram {
+    position: fixed;
+    right: 15px;
+    bottom: 85px;
+    background: linear-gradient(135deg,#29b6f6,#0288d1);
+    color: white;
+    border-radius: 17px;
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    text-decoration: none;
+    box-shadow: 0 5px 15px #0288d155;
+    z-index: 9;
+}
+
+/* POPUPS */
+dialog {
+    margin: auto;
+    width: 90%;
+    max-width: 380px;
+    border: 0;
+    border-radius: 15px;
+    padding: 22px;
+}
+
+dialog input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #aaa;
+    border-radius: 8px;
+}
+
+dialog button {
+    padding: 12px;
+    border: 0;
+    border-radius: 8px;
+    background: #673ab7;
+    color: white;
+    margin-top: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- OFFER -->
+<div class="offer">
+    🎉 WELCOME TO LUDO ARENA 🎉
+    <br>
+    PLAY FREE & COLLECT POINTS
+</div>
+
+<!-- HEADER -->
+<header class="header">
+
+    <button class="menu" id="menuBtn">☰</button>
+
+    <div class="logo">
+        <b>🎲 LUDO ARENA</b>
+        <small>PLAY • COMPETE • ENJOY</small>
+    </div>
+
+    <div class="actions">
+        <button title="Download">⬇️</button>
+        <button title="Trophy">🏆</button>
+        <button title="Points">🟢 <span id="myPoints">0</span></button>
+    </div>
+
+</header>
+
+<!-- NOTICE -->
+<div class="notice">
+    ⚠️ <b>Notice:</b>
+    केवल सही Ludo King Match Result जमा करें।
+</div>
+
+<!-- LOGIN SCREEN -->
+<section id="loginView" class="login">
+
+    <h1>🎲 LUDO ARENA</h1>
+
+    <h2>Welcome Player!</h2>
+
+    <p>Enter your mobile number to continue</p>
+
+    <input
+        id="phone"
+        type="tel"
+        placeholder="📱 Enter Mobile Number"
+        maxlength="10"
+    >
+
+    <div id="recaptcha-container"></div>
+
+    <button id="sendOtpBtn" class="primary">
+        🚀 SEND OTP
+    </button>
+
+    <div id="otpArea" class="hidden">
+
+        <input
+            id="otp"
+            type="text"
+            placeholder="Enter OTP"
+            maxlength="6"
+        >
+
+        <button id="verifyOtpBtn" class="primary">
+            VERIFY & LOGIN
+        </button>
+
+    </div>
+
+    <p id="loginMsg"></p>
+
+</section>
+
+<!-- HOME AFTER LOGIN -->
+<main id="appView" class="hidden">
+
+    <div class="welcome">
+
+        <h2>
+            👋 Welcome,
+            <span id="playerName">Player</span>
+        </h2>
+
+        <p>Welcome to your Gaming Arena!</p>
+
+        <div class="points">
+            ⭐ My Points:
+            <span id="myPointsHome">0</span>
+        </div>
+
+    </div>
+
+    <!-- GAMES -->
+    <div class="heading">
+
+        <h2>🎮 Games</h2>
+
+        <button class="rules" id="rulesBtn">
+            ⓘ Rules
+        </button>
+
+    </div>
+
+    <div class="games">
+
+        <!-- CREATE MATCH -->
+        <div class="game">
+
+            <div class="board">
+                <div class="board-icon">🎲</div>
+                <div class="tokens">🔴 🟢 🟡 🔵</div>
+                <h3>LUDO CLASSIC</h3>
+                <small>1 VS 1 MATCH</small>
+                <small>MANUAL ROOM CODE</small>
+            </div>
+
+            <button id="createMatchBtn">
+                ✨ CREATE MATCH
+            </button>
+
+        </div>
+
+        <!-- JOIN MATCH -->
+        <div class="game">
+
+            <div class="board">
+                <div class="board-icon">🎲</div>
+                <div class="tokens">🔴 🟢 🟡 🔵</div>
+                <h3>LUDO CLASSIC</h3>
+                <small>1 VS 1 MATCH</small>
+                <small>JOIN ROOM</small>
+            </div>
+
+            <button id="joinSectionBtn">
+                🎯 JOIN MATCH
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- AVAILABLE MATCHES -->
+    <section class="section" id="matchesTab">
+
+        <h2>🔥 Available Matches</h2>
+
+        <div id="matchesList">
+            No matches available
+        </div>
+
+    </section>
+
+    <!-- LEADERBOARD -->
+    <section class="section hidden" id="leaderboardTab">
+
+        <h2>🏆 Leaderboard</h2>
+
+        <div id="leaderboardList"></div>
+
+    </section>
+
+    <!-- PROFILE -->
+    <section class="section hidden" id="profileTab">
+
+        <h2>👤 My Profile</h2>
+
+        <input
+            id="displayName"
+            placeholder="Your Name"
+        >
+
+        <p>UID: <span id="myUid"></span></p>
+
+        <p>Referral: <span id="myReferral"></span></p>
+
+        <button id="saveProfileBtn" class="primary">
+            Save Profile
+        </button>
+
+        <p id="profileMsg"></p>
+
+    </section>
+
+</main>
+
+<!-- TELEGRAM SUPPORT -->
+<a
+    class="telegram"
+    href="https://t.me/+8B-OmbcBGXQ5Nzdl"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Join Ludo Arena Telegram"
+>
+    ✈️
+</a>
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom hidden" id="bottomNav">
+
+    <button data-tab="matches">
+        🏠
+        <small>Home</small>
+    </button>
+
+    <button data-tab="leaderboard">
+        🏆
+        <small>Rank</small>
+    </button>
+
+    <button data-tab="profile">
+        👤
+        <small>Profile</small>
+    </button>
+
+</nav>
+
+<!-- CREATE MATCH POPUP -->
+<dialog id="createDialog">
+
+    <h2>Create Match</h2>
+
+    <input id="newRoomId" placeholder="Room ID">
+
+    <input id="newRoomPassword" placeholder="Password">
+
+    <input id="newMatchNote" placeholder="Match Details">
+
+    <button id="saveMatchBtn">
+        Publish Match
+    </button>
+
+    <p id="createMsg"></p>
+
+</dialog>
+
+<!-- RESULT POPUP -->
+<dialog id="resultDialog">
+
+    <h2>Match Result</h2>
+
+    <input id="resultMatchId" type="hidden">
+
+    <input id="winnerUid" placeholder="Winner UID">
+
+    <input id="resultNote" placeholder="Match Details">
+
+    <button id="submitResultBtn">
+        Submit Result
+    </button>
+
+    <p id="resultMsg"></p>
+
+</dialog>
+
+<footer>
+    🎲 LUDO ARENA © 2026
+</footer>
+
+<script type="module" src="app.js"></script>
+
+</body>
+</html>
